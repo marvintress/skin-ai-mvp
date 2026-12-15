@@ -1,0 +1,84 @@
+{
+  "clinic_name": "Your Aesthetics & Skin Clinic",
+  "disclaimer": "This tool provides high-level cosmetic and skincare guidance only and is not a medical diagnosis. Please consult a GP or dermatologist for any changing moles, bleeding lesions, or medical skin concerns.",
+  "conditions": {
+    "acne": {
+      "display_name": "Acne & Congestion",
+      "summary": "Visible blemishes, clogged pores, or localized redness/inflammation.",
+      "treatments": [
+        {
+          "name": "Deep Pore Extraction & Clarifying Facial",
+          "description": "Gentle exfoliation, steam, and targeted extractions to clear congestion and calm breakouts.",
+          "duration": "60 mins"
+        },
+        {
+          "name": "Salicylic or Mandelic Chemical Peel",
+          "description": "Oil-soluble exfoliating peel that unclogs pores, reduces excess sebum, and calms active blemishes.",
+          "duration": "45 mins"
+        },
+        {
+          "name": "LED Blue Light Therapy",
+          "description": "Non-invasive light therapy targeting acne-causing bacteria and soothing surface inflammation.",
+          "duration": "30 mins"
+        }
+      ],
+      "home_care_tips": [
+        "Use a gentle, non-comedogenic cleanser twice daily.",
+        "Avoid picking or squeezing active blemishes to prevent post-acne marks.",
+        "Wear a lightweight, oil-free broad-spectrum SPF 30+ every morning."
+      ]
+    },
+    "hyperpigmentation": {
+      "display_name": "Hyperpigmentation & Uneven Tone",
+      "summary": "Areas of darker pigment, sun spots, or post-blemish marks creating uneven skin tone.",
+      "treatments": [
+        {
+          "name": "Brightening & Vitamin C Glow Facial",
+          "description": "Antioxidant-rich facial designed to brighten dull skin and visibly even out surface tone.",
+          "duration": "60 mins"
+        },
+        {
+          "name": "Lactic / Glycolic Resurfacing Peel",
+          "description": "Controlled superficial peel to accelerate cell turnover and fade stubborn dark spots.",
+          "duration": "45 mins"
+        },
+        {
+          "name": "Microneedling (Collagen Induction)",
+          "description": "Precision micro-channels to remodel uneven texture and improve the look of post-acne pigmentation.",
+          "duration": "60 mins"
+        }
+      ],
+      "home_care_tips": [
+        "Daily broad-spectrum SPF 50 is essential—UV exposure quickly darkens existing pigment.",
+        "Look for brightening ingredients like Vitamin C, niacinamide, or azelaic acid.",
+        "Introduce exfoliating acids slowly to avoid irritation-induced pigmentation."
+      ]
+    },
+    "wrinkles": {
+      "display_name": "Fine Lines & Wrinkles",
+      "summary": "Expression lines, fine creases, or loss of surface firmness and bounce.",
+      "treatments": [
+        {
+          "name": "Hydrating & Firming Peptide Facial",
+          "description": "Deep hydration infusion with peptides and hyaluronic acid to plump fine lines and restore radiance.",
+          "duration": "60 mins"
+        },
+        {
+          "name": "Microneedling with Revitalising Serums",
+          "description": "Stimulates natural collagen and elastin production to soften fine lines and improve skin firmness.",
+          "duration": "60 mins"
+        },
+        {
+          "name": "LED Red Light & Radiofrequency Lift",
+          "description": "Warming, non-invasive treatment supporting collagen renewal and smoother skin texture.",
+          "duration": "45 mins"
+        }
+      ],
+      "home_care_tips": [
+        "Protect collagen daily with broad-spectrum SPF 30–50.",
+        "Layer hydrating humectants (hyaluronic acid, glycerin) under a barrier-supporting moisturiser.",
+        "Consider a gentle evening retinoid if your skin is not overly sensitive."
+      ]
+    }
+  }
+}

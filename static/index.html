@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skin Pre-Consultation Guide</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #1f2421;
+      --muted: #666c68;
+      --accent: #3d6b5b;
+      --accent-soft: #eaf2ef;
+      --border: #e6e1d9;
+      --warn-bg: #fff6e6;
+      --warn-ink: #8a5300;
+      --danger-bg: #fdecec;
+      --danger-ink: #9b1c1c;
+      --acne: #d9534f;
+      --hyperpigmentation: #d97706;
+      --wrinkles: #2f6f5e;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin: 0 0 6px;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .upload-box {
+      border: 2px dashed #c9c2b6;
+      border-radius: 14px;
+      padding: 26px 16px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .upload-box:hover {
+      border-color: var(--accent);
+      background: #f5f9f7;
+    }
+    .upload-box input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .tips {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .tip {
+      background: var(--bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .status-line {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 600;
+      padding: 10px 0 4px;
+      display: none;
+    }
+    .photo-stage-wrap {
+      display: none;
+      text-align: center;
+    }
+    .photo-stage {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+    .photo-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: 440px;
+      width: auto;
+      height: auto;
+      user-select: none;
+    }
+    .hotspot {
+      position: absolute;
+      border: 2.5px solid var(--c, #3d6b5b);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      padding: 0;
+    }
+    .hotspot:hover, .hotspot.active {
+      background: rgba(255, 255, 255, 0.20);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 4px 14px rgba(0, 0, 0, 0.35);
+      transform: scale(1.03);
+      z-index: 5;
+    }
+    .hotspot-tag {
+      position: absolute;
+      top: -11px;
+      left: 6px;
+      background: var(--c, #3d6b5b);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .tap-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 10px 0 10px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .pill {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .pill.active {
+      border-color: var(--ink);
+      background: var(--accent-soft);
+    }
+    .treatment {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fcfbf9;
+    }
+    .treatment-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .duration {
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .treatment p {
+      margin: 6px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .alert {
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+    .alert.warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .alert.danger { background: var(--danger-bg); color: var(--danger-ink); }
+    .cta-box {
+      background: var(--accent-soft);
+      border: 1px solid #c5dcd3;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .cta-box h3 { margin: 0 0 6px; color: var(--accent); }
+    .cta-box p { margin: 0 0 12px; font-size: 0.9rem; }
+    button.primary {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    details.dev-settings {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    details.dev-settings select {
+      margin-left: 6px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .disclaimer {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Skin Check &amp; Treatment Guide</h1>
+      <p>Upload a selfie, then tap any highlighted area for tailored treatment suggestions.</p>
+    </header>
+
+    <div class="card">
+      <div class="upload-box">
+        <input type="file" id="photoInput" accept="image/*" capture="user" />
+        <strong>Tap to upload or take a selfie</strong><br />
+        <span style="font-size: 0.85rem; color: var(--muted);">Instant visual highlight — no long forms</span>
+        <div class="tips">
+          <span class="tip">☀️ Natural light</span>
+          <span class="tip">🧼 Bare skin</span>
+          <span class="tip">📷 No filters</span>
+        </div>
+      </div>
+      <div id="statusLine" class="status-line">Analyzing your selfie...</div>
+    </div>
+
+    <div id="errorBox" class="alert danger" style="display: none;"></div>
+    <div id="warningsBox"></div>
+    <div id="redFlagBox"></div>
+
+    <div id="stageCard" class="card photo-stage-wrap">
+      <div class="photo-stage" id="photoStage">
+        <img id="selfieImg" alt="Uploaded selfie" />
+        <div id="overlaysLayer"></div>
+      </div>
+      <p class="tap-hint">Tap a highlighted area on your photo (or a label below) to view treatment options:</p>
+      <div class="pill-row" id="pillRow"></div>
+    </div>
+
+    <div id="detailCard" class="card" style="display: none;"></div>
+
+    <div id="ctaBox" class="cta-box" style="display: none;">
+      <h3>Book Your In-Clinic Consultation</h3>
+      <p>Want a tailored plan? Book a consultation so we can assess your skin in person.</p>
+      <button type="button" class="primary" onclick="alert('In production, this opens her booking page (Fresha / Cliniko / Calendly)!')">
+        Book a Consultation
+      </button>
+    </div>
+
+    <p class="disclaimer" id="disclaimerText"></p>
+
+    <details class="dev-settings">
+      <summary>AI Engine Settings (for testing)</summary>
+      <div style="margin-top: 8px;">
+        <label for="backendSelect">Backend:</label>
+        <select id="backendSelect">
+          <option value="ollama" selected>Local Ollama VLM (Offline)</option>
+          <option value="demo">Demo Mode (Offline Heuristic)</option>
+          <option value="pytorch">Custom PyTorch Model</option>
+          <option value="gemini">Gemini Vision API</option>
+          <option value="openai">OpenAI Vision API</option>
+        </select>
+      </div>
+    </details>
+  </div>
+
+  <script>
+    const photoInput = document.getElementById("photoInput");
+    const statusLine = document.getElementById("statusLine");
+    const errorBox = document.getElementById("errorBox");
+    const warningsBox = document.getElementById("warningsBox");
+    const redFlagBox = document.getElementById("redFlagBox");
+    const stageCard = document.getElementById("stageCard");
+    const selfieImg = document.getElementById("selfieImg");
+    const overlaysLayer = document.getElementById("overlaysLayer");
+    const pillRow = document.getElementById("pillRow");
+    const detailCard = document.getElementById("detailCard");
+    const ctaBox = document.getElementById("ctaBox");
+    const disclaimerText = document.getElementById("disclaimerText");
+    const backendSelect = document.getElementById("backendSelect");
+
+    const colors = {
+      acne: "#d9534f",
+      hyperpigmentation: "#d97706",
+      wrinkles: "#2f6f5e"
+    };
+
+    let currentData = null;
+
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files[0];
+      if (file) runAnalysis(file);
+    });
+
+    backendSelect.addEventListener("change", () => {
+      const file = photoInput.files[0];
+      if (file) runAnalysis(file);
+    });
+
+    async function runAnalysis(file) {
+      errorBox.style.display = "none";
+      warningsBox.innerHTML = "";
+      redFlagBox.innerHTML = "";
+      detailCard.style.display = "none";
+      ctaBox.style.display = "none";
+      stageCard.style.display = "none";
+      statusLine.style.display = "block";
+
+      const formData = new FormData();
+      formData.append("photo", file);
+      formData.append("backend", backendSelect.value);
+
+      try {
+        const res = await fetch("/api/analyze", { method: "POST", body: formData });
+        const data = await res.json();
+
+        if (!res.ok) {
+          errorBox.textContent = data.quality?.errors?.join(" ") || data.detail || data.error || "Could not analyze photo.";
+          errorBox.style.display = "block";
+          stageCard.style.display = "none";
+          return;
+        }
+
+        currentData = data;
+        if (data.cropped_image) {
+          selfieImg.src = data.cropped_image;
+        }
+        warningsBox.innerHTML = (data.quality?.warnings || [])
+          .map(w => `<div class="alert warn">⚠️ ${w}</div>`)
+          .join("");
+
+        if (data.red_flag_triggered) {
+          redFlagBox.innerHTML = `<div class="alert danger"><strong>Medical Review Recommended:</strong> ${data.red_flag_reason}</div>`;
+          stageCard.style.display = "none";
+          return;
+        }
+
+        renderRegions(data.regions || []);
+        stageCard.style.display = "block";
+        ctaBox.style.display = "block";
+        disclaimerText.textContent = data.disclaimer || "";
+
+        if ((data.regions || []).length > 0) {
+          selectRegion(data.regions[0].id);
+        }
+      } catch (err) {
+        errorBox.textContent = "Network error: " + err.message;
+        errorBox.style.display = "block";
+      } finally {
+        statusLine.style.display = "none";
+      }
+    }
+
+    function renderRegions(regions) {
+      overlaysLayer.innerHTML = "";
+      pillRow.innerHTML = "";
+
+      regions.forEach((reg, idx) => {
+        const color = colors[reg.condition] || "#3d6b5b";
+
+        const box = document.createElement("button");
+        box.type = "button";
+        box.className = "hotspot";
+        box.dataset.id = reg.id;
+        box.style.setProperty("--c", color);
+        box.style.left = `${reg.x * 100}%`;
+        box.style.top = `${reg.y * 100}%`;
+        box.style.width = `${reg.w * 100}%`;
+        box.style.height = `${reg.h * 100}%`;
+        box.innerHTML = `<span class="hotspot-tag">${idx + 1}. ${reg.condition}</span>`;
+        box.addEventListener("click", () => selectRegion(reg.id));
+        overlaysLayer.appendChild(box);
+
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "pill";
+        pill.dataset.id = reg.id;
+        pill.innerHTML = `<span class="dot" style="background:${color}"></span>${idx + 1}. ${reg.label}`;
+        pill.addEventListener("click", () => selectRegion(reg.id));
+        pillRow.appendChild(pill);
+      });
+    }
+
+    function selectRegion(regionId) {
+      if (!currentData) return;
+      const reg = (currentData.regions || []).find(r => r.id === regionId);
+      if (!reg) return;
+
+      document.querySelectorAll(".hotspot").forEach(el => {
+        el.classList.toggle("active", el.dataset.id === regionId);
+      });
+      document.querySelectorAll(".pill").forEach(el => {
+        el.classList.toggle("active", el.dataset.id === regionId);
+      });
+
+      const rec = (currentData.recommendations || {})[reg.condition];
+      if (!rec) {
+        detailCard.innerHTML = `<h2 style="margin:0 0 6px;">${reg.label}</h2><p style="margin:0;color:var(--muted);">${reg.note}</p>`;
+        detailCard.style.display = "block";
+        return;
+      }
+
+      const color = colors[reg.condition] || "#3d6b5b";
+      detailCard.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <h2 style="margin:0; font-size:1.1rem;">${rec.display_name}</h2>
+          <span style="background:${color}; color:#fff; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:999px;">
+            ${reg.label}
+          </span>
+        </div>
+        <p style="margin:0 0 12px; font-size:0.9rem; color:var(--muted);">${reg.note || rec.summary}</p>
+        ${rec.treatments.map(t => `
+          <div class="treatment">
+            <div class="treatment-head">
+              <span>${t.name}</span>
+              <span class="duration">${t.duration}</span>
+            </div>
+            <p>${t.description}</p>
+          </div>
+        `).join("")}
+        <div style="margin-top:10px; font-size:0.85rem;">
+          <strong>Simple Home Care:</strong>
+          <ul style="margin:6px 0 0; padding-left:18px; color:var(--muted);">
+            ${rec.home_care_tips.map(tip => `<li>${tip}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+      detailCard.style.display = "block";
+      detailCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  </script>
+</body>
+</html>
